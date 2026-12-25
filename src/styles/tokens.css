@@ -1,0 +1,64 @@
+/* ! Read by the pages of the extension, and by what it draws on the sites, where no `:root` is its own. */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --corner: 4px;
+  --background: #f4f4f6;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #ededf1;
+  --muted-foreground: #5b5b66;
+  --border: #dedee3;
+  --border-strong: #c2c2cb;
+  --field: #ffffff;
+  --input: #85858f;
+  --hover: #f0f0f4;
+  --selected: #e3e3ea;
+  --primary: #f5a524;
+  --primary-hover: #ffb845;
+  --primary-active: #d98c0e;
+  --primary-foreground: #1c1200;
+  --primary-emphasis: #8a5600;
+  --ring: #8a5600;
+  --destructive: #d10400;
+  --destructive-hover: #b00300;
+  --destructive-contrast: #ffffff;
+  --danger: #ffe9e8;
+  --danger-hover: #ffd5d3;
+  --danger-foreground: #a80300;
+  --success-emphasis: #00804c;
+  --warning: #fff3d6;
+  --warning-foreground: #6e4a00;
+  --overlay: rgb(24 24 27 / 50%);
+  --switch-thumb: #ffffff;
+  --floating-shadow: 0 16px 48px rgb(24 24 27 / 20%), 0 2px 8px rgb(24 24 27 / 12%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0e0e10;
+  --foreground: #efeff1;
+  --card: #18181b;
+  --popover: #1f1f23;
+  --muted: #26262c;
+  --muted-foreground: #b9b9c3;
+  --border: #2f2f35;
+  --border-strong: #45454f;
+  --field: #111114;
+  --input: #6f6f7b;
+  --hover: #26262c;
+  --selected: #303038;
+  --primary-emphasis: #f5a524;
+  --ring: #ffc05c;
+  --destructive: #eb0400;
+  --destructive-hover: #c70300;
+  --danger: #3a1414;
+  --danger-hover: #521818;
+  --danger-foreground: #ff9a98;
+  --success-emphasis: #00db84;
+  --warning: #33280f;
+  --warning-foreground: #ffd37a;
+  --overlay: rgb(0 0 0 / 60%);
+  --floating-shadow: 0 16px 48px rgb(0 0 0 / 55%), 0 2px 8px rgb(0 0 0 / 40%);
+}

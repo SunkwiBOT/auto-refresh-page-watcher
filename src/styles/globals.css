@@ -1,0 +1,166 @@
+@import 'tailwindcss' source('../');
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover:where(:not(:disabled)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: var(--corner);
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border-strong: var(--border-strong);
+  --color-field: var(--field);
+  --color-input: var(--input);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-emphasis: var(--primary-emphasis);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-contrast: var(--destructive-contrast);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-success-emphasis: var(--success-emphasis);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-overlay: var(--overlay);
+  --color-switch-thumb: var(--switch-thumb);
+
+  --shadow-floating: var(--floating-shadow);
+}
+
+/* ! The second mask keeps the scrollbar whole. `useEdgeFade` sets the lengths. */
+@utility edge-fade {
+  overflow-y: scroll;
+  mask:
+    linear-gradient(to bottom, transparent, #000 var(--edge-fade-top, 0px), #000 calc(100% - var(--edge-fade-bottom, 0px)), transparent),
+    linear-gradient(#000 0 0) right / var(--scrollbar-width, 0px) 100% no-repeat;
+}
+
+/* ! The scrollbar takes its room from the margin: what it stands beside does not move when it comes. */
+@utility pr-page {
+  padding-right: max(3px, calc(0.875rem - var(--scrollbar-width, 0px)));
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* ! Without the arrows of the system. Any `scrollbar-width` or `scrollbar-color` would turn these rules off. */
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--border-strong) padding-box;
+
+      &:hover {
+        background-color: var(--input);
+      }
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--card);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  b {
+    font-weight: 650;
+    color: var(--foreground);
+  }
+
+  [data-tinted] b {
+    color: inherit;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+
+  button,
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  button {
+    user-select: none;
+  }
+
+  [aria-busy='true'] {
+    cursor: progress;
+  }
+
+  :is(button, input):disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+}
+
+/* ! Outside any layer: Chrome gives extension pages its own body font and size, which beat every layered rule. */
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ! Set on the body, not the root: the popup takes its size from it, 800 by 600 at most. */
+[data-surface='popup'] body {
+  width: 420px;
+  height: 580px;
+}
+
+[data-surface]:not([data-surface='popup']) body,
+[data-surface]:not([data-surface='popup']) {
+  height: 100%;
+}
+
+#root {
+  height: 100%;
+}
